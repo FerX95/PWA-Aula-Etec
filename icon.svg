@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Icone Grade Tecnica">
+  <rect width="512" height="512" rx="96" fill="#175c4c"/>
+  <path fill="#f5f7f4" d="M122 128h268c22 0 40 18 40 40v208c0 22-18 40-40 40H122c-22 0-40-18-40-40V168c0-22 18-40 40-40Zm0 80h268v-40H122v40Zm0 56h64v-32h-64v32Zm94 0h80v-32h-80v32Zm110 0h64v-32h-64v32ZM122 322h64v-32h-64v32Zm94 0h80v-32h-80v32Zm110 0h64v-32h-64v32ZM122 380h64v-32h-64v32Zm94 0h80v-32h-80v32Zm110 0h64v-32h-64v32Z"/>
+  <circle cx="376" cy="136" r="46" fill="#c76f32"/>
+  <path fill="#fff" d="M356 136a20 20 0 1 1 40 0 20 20 0 0 1-40 0Z"/>
+</svg>

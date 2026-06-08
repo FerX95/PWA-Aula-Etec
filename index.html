@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#175c4c">
+    <meta name="description" content="Aplicativo PWA para visualizar grades de horario dos cursos tecnicos da escola.">
+    <title>Grade Tecnica Escolar</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="app-mark" aria-hidden="true">GT</span>
+        <div>
+          <p class="eyebrow">Escola Tecnica</p>
+          <h1>Horarios</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="theme-button" id="themeButton" type="button" aria-label="Trocar para tema escuro" aria-pressed="false">
+          <span id="themeText">Escuro</span>
+        </button>
+        <button class="install-button" id="installButton" type="button" hidden>Instalar</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="toolbar" aria-label="Filtros da grade">
+        <label class="field">
+          <select id="courseSelect" aria-label="Selecionar curso"></select>
+        </label>
+
+        <label class="field">
+          <select id="periodSelect" aria-label="Selecionar periodo">
+            <option value="Todos">Todos os periodos</option>
+            <option value="Manha">Manha</option>
+            <option value="Tarde">Tarde</option>
+            <option value="Noite">Noite</option>
+          </select>
+        </label>
+
+        <label class="field search-field">
+          <input id="searchInput" type="search" placeholder="Buscar aula, professor ou sala" aria-label="Buscar aula">
+        </label>
+      </section>
+
+      <section class="app-status" aria-live="polite">
+        <span id="selectedCourseName"></span>
+        <span><strong id="visibleCount">0</strong> aulas</span>
+        <span id="connectionStatus">Online</span>
+      </section>
+
+      <section class="day-tabs" aria-label="Dias da semana" id="dayTabs"></section>
+
+      <section class="schedule-list" id="scheduleBody" aria-label="Grade semanal"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

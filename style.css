@@ -1,0 +1,305 @@
+:root {
+  color-scheme: light;
+  --bg: #eef3f0;
+  --panel: #ffffff;
+  --ink: #17211d;
+  --muted: #66756d;
+  --line: #d8e0dc;
+  --primary: #175c4c;
+  --primary-ink: #ffffff;
+  --soft: #e4f1ec;
+  --focus: rgba(23, 92, 76, 0.18);
+  --shadow: 0 14px 34px rgba(22, 42, 34, 0.09);
+  --radius: 8px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1513;
+  --panel: #17211d;
+  --ink: #eef5f1;
+  --muted: #9fb1a9;
+  --line: #2b3a34;
+  --primary: #70d0b6;
+  --primary-ink: #10201b;
+  --soft: #203c34;
+  --focus: rgba(112, 208, 182, 0.24);
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.26);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px max(16px, calc((100vw - 760px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.app-mark {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 800;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 1px 0 0;
+  font-size: 1.28rem;
+  line-height: 1.1;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.theme-button,
+.install-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(760px, calc(100% - 24px));
+  margin: 14px auto 28px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.search-field {
+  grid-column: 1 / -1;
+}
+
+.field {
+  min-width: 0;
+}
+
+select,
+input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  padding: 0 12px;
+  outline: 0;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+select:focus,
+input:focus,
+.tab:focus-visible,
+.theme-button:focus-visible,
+.install-button:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.app-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.app-status span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.day-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.tab {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.schedule-list {
+  display: grid;
+  gap: 10px;
+}
+
+.lesson-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.lesson-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lesson-time {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.lesson-title {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.period-pill {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 5px 9px;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--primary);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.empty-state {
+  padding: 28px 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .app-header {
+    padding: 12px;
+  }
+
+  .app-mark {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  h1 {
+    font-size: 1.12rem;
+  }
+
+  .theme-button,
+  .install-button {
+    min-height: 36px;
+    padding: 0 10px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .app-status {
+    font-size: 0.84rem;
+  }
+
+  .day-tabs {
+    margin-left: -12px;
+    margin-right: -12px;
+    padding: 0 12px 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .eyebrow {
+    display: none;
+  }
+
+  .lesson-top {
+    display: grid;
+  }
+}
